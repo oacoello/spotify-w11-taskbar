@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+installer/bin/
+installer/obj/
+*.user
+.vs/
+*.log
