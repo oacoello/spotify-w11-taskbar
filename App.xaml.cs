@@ -59,6 +59,13 @@ public partial class App : System.Windows.Application
             _mainWindow?.ApplySettingsAndReposition();
         };
 
+        _trayMenu.ProgressiveBlurChanged += isChecked =>
+        {
+            _settings.ProgressiveBlur = isChecked;
+            SettingsService.Save(_settings);
+            _mainWindow?.ApplySettingsAndReposition();
+        };
+
         _trayMenu.AutoStartChanged += isChecked =>
         {
             SettingsService.SetAutoStart(isChecked);
@@ -90,6 +97,7 @@ public partial class App : System.Windows.Application
                         _settings.AutoPosition,
                         _settings.OnlySpotify,
                         _settings.HideWhenIdle,
+                        _settings.ProgressiveBlur,
                         SettingsService.IsAutoStartEnabled());
                     _trayMenu.ShowAtCursor();
                 });

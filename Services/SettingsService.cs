@@ -8,6 +8,7 @@ public class AppSettings
 {
     public bool OnlySpotify { get; set; } = false;
     public bool HideWhenIdle { get; set; } = false;
+    public bool ProgressiveBlur { get; set; } = true;
     public bool AutoPosition { get; set; } = true;
     /// <summary>
     /// Custom Y offset from the top of the taskbar in DIPs when AutoPosition is false.

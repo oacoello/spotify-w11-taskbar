@@ -162,7 +162,7 @@
                         CornerRadius="4"
                         Padding="5,1"
                         VerticalAlignment="Center">
-                    <TextBlock Text="v1.0"
+                    <TextBlock Text="v1.1"
                                Foreground="#9AA0B2"
                                FontFamily="Segoe UI Variable Text, Segoe UI"
                                FontSize="10"/>
@@ -186,6 +186,11 @@
                       Content="Ocultar si no hay música"
                       Style="{StaticResource FluentToggleStyle}"
                       Click="HideIdleToggle_Click"/>
+
+            <CheckBox x:Name="ProgressiveBlurToggle"
+                      Content="Blur progresivo"
+                      Style="{StaticResource FluentToggleStyle}"
+                      Click="ProgressiveBlurToggle_Click"/>
 
             <CheckBox x:Name="AutoStartToggle"
                       Content="Iniciar con Windows"

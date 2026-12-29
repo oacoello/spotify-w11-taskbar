@@ -87,6 +87,7 @@ public partial class MainWindow : Window
         _mediaService.MediaStateChanged += OnMediaStateChanged;
         await _mediaService.InitializeAsync(_settings.OnlySpotify);
 
+        ApplyProgressiveBlur();
         UpdateWindowPositionAndVisibility();
         UpdateProgressBar();
         _positionTimer.Start();
@@ -108,7 +109,15 @@ public partial class MainWindow : Window
 
     public void ApplySettingsAndReposition()
     {
+        ApplyProgressiveBlur();
         UpdateWindowPositionAndVisibility();
+    }
+
+    private void ApplyProgressiveBlur()
+    {
+        AmbientGlowLayer.Visibility = _settings.ProgressiveBlur
+            ? Visibility.Visible
+            : Visibility.Collapsed;
     }
 
     private void OnMediaStateChanged(MediaState state)
@@ -193,15 +202,19 @@ public partial class MainWindow : Window
         if (justShown)
             Visibility = Visibility.Visible;
 
+        if (WindowState == WindowState.Minimized)
+            WindowState = WindowState.Normal;
+
         if (_isDragging || bounds is null)
             return;
 
         if (_hwnd != IntPtr.Zero)
         {
             IntPtr currentTaskbar = TaskbarHelper.GetTaskbarHandle();
-            if (currentTaskbar != IntPtr.Zero && currentTaskbar != _lastTaskbarHwnd)
+            if (currentTaskbar != IntPtr.Zero && (currentTaskbar != _lastTaskbarHwnd || justShown))
             {
                 _lastTaskbarHwnd = currentTaskbar;
+                TaskbarHelper.ApplyNoActivateStyle(_hwnd);
                 TaskbarHelper.SetOwnerToTaskbar(_hwnd);
             }
         }
@@ -277,7 +290,7 @@ public partial class MainWindow : Window
                 Top = targetTop;
         }
 
-        if (_hwnd != IntPtr.Zero && TaskbarHelper.IsTaskbarAboveWindow(_hwnd))
+        if (_hwnd != IntPtr.Zero && (justShown || TaskbarHelper.IsTaskbarAboveWindow(_hwnd)))
         {
             TaskbarHelper.EnsureTopMostNoActivate(_hwnd);
         }

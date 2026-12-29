@@ -18,6 +18,7 @@ public static class TaskbarHelper
     private const int GWLP_HWNDPARENT = -8;
     private const int WS_EX_NOACTIVATE = 0x08000000;
     private const int WS_EX_TOOLWINDOW = 0x00000080;
+    private const int WS_EX_APPWINDOW = 0x00040000;
 
     private static readonly IntPtr HWND_TOPMOST = new(-1);
     private const uint SWP_NOSIZE = 0x0001;
@@ -100,7 +101,7 @@ public static class TaskbarHelper
     public static void ApplyNoActivateStyle(IntPtr hwnd)
     {
         int exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
-        SetWindowLong(hwnd, GWL_EXSTYLE, exStyle | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW);
+        SetWindowLong(hwnd, GWL_EXSTYLE, (exStyle | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW) & ~WS_EX_APPWINDOW);
     }
 
     public static void SetOwnerToTaskbar(IntPtr hwnd)
@@ -172,13 +173,21 @@ public static class TaskbarHelper
     private static bool IsMonitorCoveredByFullscreen(IntPtr taskbarHwnd)
     {
         IntPtr fg = GetForegroundWindow();
-        if (fg == IntPtr.Zero || fg == taskbarHwnd)
+        if (fg == IntPtr.Zero || fg == taskbarHwnd || !IsWindowVisible(fg))
             return false;
 
         var className = new StringBuilder(64);
         GetClassName(fg, className, className.Capacity);
         string cls = className.ToString();
-        if (cls is "Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd")
+        if (cls is "Progman"
+            or "WorkerW"
+            or "Shell_TrayWnd"
+            or "Shell_SecondaryTrayWnd"
+            or "XamlExplorerHostIslandWindow"
+            or "MultitaskingViewFrame"
+            or "ForegroundStaging"
+            or "Windows.UI.Core.CoreWindow"
+            or "ApplicationManager_DesktopShellWindow")
             return false;
 
         IntPtr taskbarMon = MonitorFromWindow(taskbarHwnd, MONITOR_DEFAULTTONEAREST);

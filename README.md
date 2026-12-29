@@ -7,7 +7,7 @@ A small app that let you have your current played song into your Windows 11 task
 ## Features
 - **Media controls** — Play/Pause, Previous, Next, and **Add to Liked Songs** (sends Spotify Desktop's `Alt+Shift+B` shortcut).
 - **Live progress bar** — thin `2px` progress bar underneath synced with Windows SMTC timeline properties.
-- **Several options** — dark rounded popup with pill toggle switches for auto-position, Spotify-only mode, hide-when-idle, and start with the OS.
+- **Several options** — dark rounded popup with pill toggle switches for auto-position, Spotify-only mode, hide-when-idle, progressive blur, and start with the OS.
 - <img width="481" height="308" alt="image" src="https://github.com/user-attachments/assets/7f09a164-7817-4b91-8749-6e2552a0c0a5" />
 - **Draggable** — drag horizontally along the taskbar to fine-tune placement.
 - <img width="677" height="90" alt="image" src="https://github.com/user-attachments/assets/367e53db-db73-4bdb-8f70-cb41bb23e39f" />
@@ -15,7 +15,7 @@ A small app that let you have your current played song into your Windows 11 task
 - <img width="245" height="566" alt="image" src="https://github.com/user-attachments/assets/49e6a341-674b-46e6-9c23-edfc319a4a1c" />
 
 ## How to get it
-Download `SpotifyTaskbarWidget-1.0.0-x64.msi` from the [Releases](https://github.com/oacoello/spotify-w11-taskbar/releases) page and run it.
+Download `SpotifyTaskbarWidget-1.1.0-x64.msi` from the [Releases](https://github.com/oacoello/spotify-w11-taskbar/releases) page and run it.
 
 - Per-user install (`%LocalAppData%\Programs\SpotifyTaskbarWidget`) — no admin rights needed.
 - Self-contained — no separate .NET runtime required.

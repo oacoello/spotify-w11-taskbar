@@ -11,6 +11,7 @@ public partial class TrayMenuWindow : Window
     public event Action<bool>? AutoPositionChanged;
     public event Action<bool>? OnlySpotifyChanged;
     public event Action<bool>? HideWhenIdleChanged;
+    public event Action<bool>? ProgressiveBlurChanged;
     public event Action<bool>? AutoStartChanged;
     public event Action? ExitRequested;
 
@@ -29,12 +30,13 @@ public partial class TrayMenuWindow : Window
         Closing += (_, _) => _isClosing = true;
     }
 
-    public void SyncStates(bool autoPos, bool onlySpotify, bool hideIdle, bool autoStart)
+    public void SyncStates(bool autoPos, bool onlySpotify, bool hideIdle, bool progressiveBlur, bool autoStart)
     {
         _suppressEvents = true;
         AutoPosToggle.IsChecked = autoPos;
         OnlySpotifyToggle.IsChecked = onlySpotify;
         HideIdleToggle.IsChecked = hideIdle;
+        ProgressiveBlurToggle.IsChecked = progressiveBlur;
         AutoStartToggle.IsChecked = autoStart;
         _suppressEvents = false;
     }
@@ -73,7 +75,7 @@ public partial class TrayMenuWindow : Window
         var workArea = WinForms.Screen.FromPoint(cursor).WorkingArea;
 
         double menuW = ActualWidth > 0 ? ActualWidth : 264;
-        double menuH = ActualHeight > 0 ? ActualHeight : 230;
+        double menuH = ActualHeight > 0 ? ActualHeight : 265;
 
         double workLeft = workArea.Left * scale;
         double workTop = workArea.Top * scale;
@@ -130,6 +132,12 @@ public partial class TrayMenuWindow : Window
     {
         if (!_suppressEvents)
             HideWhenIdleChanged?.Invoke(HideIdleToggle.IsChecked == true);
+    }
+
+    private void ProgressiveBlurToggle_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_suppressEvents)
+            ProgressiveBlurChanged?.Invoke(ProgressiveBlurToggle.IsChecked == true);
     }
 
     private void AutoStartToggle_Click(object sender, RoutedEventArgs e)
